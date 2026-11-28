@@ -54,7 +54,7 @@
         }
 
         // Today's pending work queries
-        if (/(innaikku|today|இன்னைக்கு|இன்று).*(pending|work|jobs|enna|வேலை|பெண்டிங்)|pending work.*(today|innaikku)/i.test(lower)) {
+        if (/(innaikku|today|இன்னைக்கு|இன்று).*(pending|work|jobs|enna|வேலை|பெண்டிங்)|(pending|work|jobs).*(today|innaikku|இன்று)/i.test(lower)) {
             return INTENTS.CHECK_TODAY_PENDING_WORK;
         }
 
