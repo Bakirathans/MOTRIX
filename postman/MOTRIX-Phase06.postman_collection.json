@@ -1,0 +1,276 @@
+{
+  "info": {
+    "_postman_id": "a7f3b8c0-6677-8899-aabb-bolbahi00006",
+    "name": "MOTRIX Phase 06 API Tests",
+    "description": "Complete Phase 06 QA verification collection with assertions for status codes, JSON structure, balance math, and error handling.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "createdJobId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Status is UP', () => pm.expect(json.status).to.eql('UP'));",
+              "pm.test('Application is MOTRIX', () => pm.expect(json.application).to.eql('MOTRIX'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "2. Create Job",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.test('Has id and PENDING status', () => {",
+              "  pm.expect(json.id).to.be.a('number');",
+              "  pm.expect(json.customerName).to.eql('Kumar');",
+              "  pm.expect(json.status).to.eql('PENDING');",
+              "  pm.expect(json.balanceAmount).to.eql(1000);",
+              "});",
+              "if (json.id) pm.collectionVariables.set('createdJobId', json.id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Kumar\",\n  \"vehicleDetails\": \"Honda Activa\",\n  \"repairDescription\": \"Engine service\",\n  \"totalAmount\": 1500,\n  \"advanceAmount\": 500,\n  \"pickupDate\": \"2026-11-29\"\n}"
+        },
+        "url": "{{baseUrl}}/api/jobs"
+      }
+    },
+    {
+      "name": "3. Get All Jobs",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Response is an array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/jobs"
+      }
+    },
+    {
+      "name": "4. Get Job By ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Matches createdJobId', () => pm.expect(String(json.id)).to.eql(String(pm.collectionVariables.get('createdJobId'))));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/jobs/{{createdJobId}}"
+      }
+    },
+    {
+      "name": "5. Search Jobs",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const list = pm.response.json();",
+              "pm.test('Returns matching Kumar jobs', () => {",
+              "  pm.expect(list).to.be.an('array');",
+              "  pm.expect(list.length).to.be.above(0);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/jobs?customerName=Kumar"
+      }
+    },
+    {
+      "name": "6. Update Job",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Updated total and balance', () => {",
+              "  pm.expect(json.totalAmount).to.eql(1800);",
+              "  pm.expect(json.advanceAmount).to.eql(600);",
+              "  pm.expect(json.balanceAmount).to.eql(1200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Kumar\",\n  \"vehicleDetails\": \"Honda Activa 6G\",\n  \"repairDescription\": \"Engine service & oil change\",\n  \"totalAmount\": 1800,\n  \"advanceAmount\": 600,\n  \"pickupDate\": \"2026-11-30\"\n}"
+        },
+        "url": "{{baseUrl}}/api/jobs/{{createdJobId}}"
+      }
+    },
+    {
+      "name": "7. Update Status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Status is IN_PROGRESS', () => pm.expect(pm.response.json().status).to.eql('IN_PROGRESS'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"IN_PROGRESS\"\n}"
+        },
+        "url": "{{baseUrl}}/api/jobs/{{createdJobId}}/status"
+      }
+    },
+    {
+      "name": "8. Get Pending Payments",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Has summary fields', () => {",
+              "  pm.expect(json).to.have.property('totalPendingAmount');",
+              "  pm.expect(json).to.have.property('totalAdvanceAmount');",
+              "  pm.expect(json).to.have.property('pendingJobsCount');",
+              "  pm.expect(json.pendingJobs).to.be.an('array');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payments/pending"
+      }
+    },
+    {
+      "name": "9. Validation Error (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+              "const json = pm.response.json();",
+              "pm.test('Returns validation details', () => pm.expect(json.details).to.be.an('object'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"\",\n  \"repairDescription\": \"\",\n  \"totalAmount\": 500,\n  \"advanceAmount\": 800\n}"
+        },
+        "url": "{{baseUrl}}/api/jobs"
+      }
+    },
+    {
+      "name": "10. Not Found Error (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+              "pm.test('Has error message', () => pm.expect(pm.response.json().message).to.be.a('string'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/jobs/999999"
+      }
+    }
+  ]
+}
