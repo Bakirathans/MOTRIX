@@ -290,7 +290,7 @@
         if (parsed.intent === INTENTS.UNKNOWN) {
             hideAllActionPanels();
             document.getElementById("voice-idle-guide").classList.remove("hidden");
-            showErrorBanner("Could not understand that command. Try: 'Kumar oda bike repair-ku vandhirukku, 500 advance, nalaikku pickup.' or 'Yaaru balance kudukkanum?'");
+            showErrorBanner("Could not understand that command. Try: 'Kumar Bike has been punctured he came to shop he paid 500 advance 2000 total amount.' or 'Kumar status?'");
             showResponse("Sorry, I did not understand that command.", true);
             return;
         }
@@ -304,7 +304,7 @@
                 if (!queryName) {
                     hideAllActionPanels();
                     document.getElementById("voice-idle-guide").classList.remove("hidden");
-                    showErrorBanner("Customer name missing. Please include the customer name (e.g. 'Kumar oda bike status enna?').");
+                    showErrorBanner("Customer name missing. Please include the customer name (e.g. 'Kumar status?').");
                     return;
                 }
                 var matches = await findJobsWithTamilFallback(queryName);
