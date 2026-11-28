@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTRIX — Voice-First Repair Job Memory</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2f738'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='36' fill='%230f1114'%3EM%3C/text%3E%3C/svg%3E">
+    <script>
+        (function () {
+            try {
+                var pref = localStorage.getItem("bolbahi-theme") || "system";
+                var isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                var resolved = pref === "system" ? (isDark ? "dark" : "light") : pref;
+                document.documentElement.setAttribute("data-theme", resolved);
+            } catch (e) {
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/screens.css">
+    <link rel="stylesheet" href="css/mobile-view.css">
+</head>
+
+<body>
+    <!-- Shown when Mobile App View is active on Desktop -->
+    <div class="mobile-preview-bar" id="mobile-preview-bar">
+        <span class="badge badge-ready">Mobile App Preview</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="return-desktop-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="14" x="2" y="3" rx="2" />
+                <line x1="8" x2="16" y1="21" y2="21" />
+                <line x1="12" x2="12" y1="17" y2="21" />
+            </svg>
+            <span>Return to Desktop View</span>
+        </button>
+    </div>
+
+    <div class="app-shell">
+        <!-- Desktop Sidebar -->
+        <aside class="sidebar" aria-label="Primary Navigation">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">M</div>
+                <div class="brand-text">
+                    <span class="brand-name">MOTRIX</span>
+                    <span class="brand-tag">Voice Job Memory</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Main menu">
+                <button type="button" class="nav-item is-active" data-nav="dashboard" aria-current="page">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="9" rx="1" />
+                        <rect x="14" y="3" width="7" height="5" rx="1" />
+                        <rect x="14" y="12" width="7" height="9" rx="1" />
+                        <rect x="3" y="16" width="7" height="5" rx="1" />
+                    </svg>
+                    <span>Dashboard</span>
+                </button>
+                <button type="button" class="nav-item" data-nav="voice">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                        <line x1="12" x2="12" y1="19" y2="22" />
+                    </svg>
+                    <span>Voice Assistant</span>
+                </button>
+                <button type="button" class="nav-item" data-nav="jobs">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path
+                            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z" />
+                    </svg>
+                    <span>Job History</span>
+                </button>
+                <button type="button" class="nav-item" data-nav="payments">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 3h12" />
+                        <path d="M6 8h12" />
+                        <path d="m6 13 8.5 8" />
+                        <path d="M6 13h3" />
+                        <path d="M9 13c6.667 0 6.667-10 0-10" />
+                    </svg>
+                    <span>Payments</span>
+                </button>
+                <button type="button" class="nav-item" data-nav="settings">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path
+                            d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <span>Settings</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="shop-pill">
+                    <div class="shop-avatar" aria-hidden="true">SM</div>
+                    <div class="shop-meta">
+                        <div class="shop-name">Sri Murugan Bike Care</div>
+                        <div class="shop-role">Sample Shop Profile</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Column -->
+        <div class="main-wrapper">
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="mobile-brand">
+                        <div class="brand-mark" style="width:32px;height:32px;font-size:0.95rem;" aria-hidden="true">M
+                        </div>
+                        <span class="brand-name" style="font-size:1rem;">MOTRIX</span>
+                    </div>
+                    <span class="page-title" id="header-page-title">Dashboard</span>
+                </div>
+
+                <div class="header-actions">
+                    <div class="view-switcher" role="group" aria-label="Application view mode">
+                        <button type="button" class="view-btn is-active" data-view-mode="desktop" aria-pressed="true"
+                            title="Desktop View">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="20" height="14" x="2" y="3" rx="2" />
+                                <line x1="8" x2="16" y1="21" y2="21" />
+                                <line x1="12" x2="12" y1="17" y2="21" />
+                            </svg>
+                            <span>Desktop View</span>
+                        </button>
+                        <button type="button" class="view-btn" data-view-mode="mobile" aria-pressed="false"
+                            title="Mobile App View">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                                <path d="M12 18h.01" />
+                            </svg>
+                            <span>Mobile App View</span>
+                        </button>
+                    </div>
+
+                    <div class="theme-selector" role="group" aria-label="Theme preference">
+                        <button type="button" class="theme-btn" data-theme-pref="system" aria-pressed="false"
+                            title="Follow system theme">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="20" height="14" x="2" y="3" rx="2" />
+                                <line x1="8" x2="16" y1="21" y2="21" />
+                                <line x1="12" x2="12" y1="17" y2="21" />
+                            </svg>
+                            <span class="theme-btn-label">System</span>
+                        </button>
+                        <button type="button" class="theme-btn" data-theme-pref="light" aria-pressed="false"
+                            title="Light theme">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="4" />
+                                <path d="M12 2v2" />
+                                <path d="M12 20v2" />
+                                <path d="m4.93 4.93 1.41 1.41" />
+                                <path d="m17.66 17.66 1.41 1.41" />
+                                <path d="M2 12h2" />
+                                <path d="M20 12h2" />
+                                <path d="m6.34 17.66-1.41 1.41" />
+                                <path d="m19.07 4.93-1.41 1.41" />
+                            </svg>
+                            <span class="theme-btn-label">Light</span>
+                        </button>
+                        <button type="button" class="theme-btn" data-theme-pref="dark" aria-pressed="false"
+                            title="Dark theme">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                            </svg>
+                            <span class="theme-btn-label">Dark</span>
+                        </button>
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-sm header-voice-btn" data-nav="voice">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                            <line x1="12" x2="12" y1="19" y2="22" />
+                        </svg>
+                        <span>Speak</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Header Right Controls -->
+                <div class="mobile-header-actions">
+                    <button type="button" class="icon-btn" id="mobile-search-btn" aria-label="Search jobs">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                        </svg>
+                    </button>
+                    <button type="button" class="icon-btn" id="mobile-profile-btn" data-nav="settings"
+                        aria-label="Settings and profile">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <main class="main-content" id="main-content">
+                <!-- SCREEN 1: DASHBOARD -->
+                <section id="screen-dashboard" class="screen" aria-labelledby="dash-heading">
+                    <div class="card welcome-banner">
+                        <div>
+                            <h1 class="welcome-title" id="dash-heading">Vanakkam, Mechanic</h1>
+                            <p class="welcome-subtitle">Your repair shop. Your voice. Your business memory.</p>
+                        </div>
+                        <div class="welcome-meta">
+                            <span class="badge badge-sample" id="dash-date">Today</span>
+                            <span class="badge badge-sample" id="dash-backend-badge">Connecting...</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-grid" aria-label="Shop overview metrics">
+                        <article class="card kpi-card">
+                            <span class="kpi-label">Today's Repair Jobs</span>
+                            <strong class="kpi-value" id="kpi-today">--</strong>
+                            <span class="kpi-note">Created or pickup today</span>
+                        </article>
+                        <article class="card kpi-card">
+                            <span class="kpi-label">Active Jobs</span>
+                            <strong class="kpi-value" id="kpi-active">--</strong>
+                            <span class="kpi-note">Pending or in progress</span>
+                        </article>
+                        <article class="card kpi-card">
+                            <span class="kpi-label">Completed Jobs</span>
+                            <strong class="kpi-value" id="kpi-completed">--</strong>
+                            <span class="kpi-note">Marked completed</span>
+                        </article>
+                        <article class="card kpi-card">
+                            <span class="kpi-label">Pending Payments</span>
+                            <strong class="kpi-value" id="kpi-pending">--</strong>
+                            <span class="kpi-note">Known balances due</span>
+                        </article>
+                        <article class="card kpi-card">
+                            <span class="kpi-label">Today's Collection</span>
+                            <strong class="kpi-value" id="kpi-today-collection">--</strong>
+                            <span class="kpi-note">Advances logged today</span>
+                        </article>
+                    </div>
+
+                    <div class="dashboard-split">
+                        <article class="card voice-hero-card">
+                            <button type="button" class="mic-trigger" id="dash-mic-btn" aria-label="Speak to MOTRIX">
+                                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                    <line x1="12" x2="12" y1="19" y2="22" />
+                                </svg>
+                            </button>
+                            <div>
+                                <h2 class="section-title">Speak to MOTRIX</h2>
+                                <p class="welcome-subtitle" style="margin-top:4px;">
+                                    Tap and speak in English or Tamil to log a repair job or check status without
+                                    typing.
+                                </p>
+                            </div>
+                            <span class="badge badge-ready">Voice-First Ready</span>
+                        </article>
+
+                        <article class="card">
+                            <div class="section-header">
+                                <h2 class="section-title">Quick Actions</h2>
+                            </div>
+                            <div class="quick-actions-grid">
+                                <button type="button" class="btn btn-primary quick-action-btn" data-nav="voice">
+                                    <span>Add repair job by voice</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M5 12h14" />
+                                        <path d="m12 5 7 7-7 7" />
+                                    </svg>
+                                </button>
+                                <button type="button" class="btn btn-secondary quick-action-btn" data-nav="jobs">
+                                    <span>View job history</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M5 12h14" />
+                                        <path d="m12 5 7 7-7 7" />
+                                    </svg>
+                                </button>
+                                <button type="button" class="btn btn-secondary quick-action-btn" data-nav="payments">
+                                    <span>Check pending payments</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M5 12h14" />
+                                        <path d="m12 5 7 7-7 7" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <article class="card">
+                        <div class="section-header">
+                            <div>
+                                <h2 class="section-title">Recent Jobs</h2>
+                                <p class="welcome-subtitle">Latest repair records from SQLite</p>
+                            </div>
+                            <button type="button" class="btn btn-ghost btn-sm" data-nav="jobs">View all</button>
+                        </div>
+                        <div class="list-stack" id="dash-recent-jobs"></div>
+                    </article>
+                </section>
+
+                <!-- SCREEN 2: VOICE ASSISTANT -->
+                <section id="screen-voice" class="screen hidden" aria-labelledby="voice-heading">
+                    <div class="card">
+                        <div class="section-header" style="margin-bottom:0;">
+                            <div>
+                                <h1 class="welcome-title" id="voice-heading" style="font-size:1.35rem;">Voice Assistant
+                                </h1>
+                                <p class="welcome-subtitle">Live browser Speech-to-Text with automatic language
+                                    detection</p>
+                            </div>
+                            <span class="badge badge-ready" id="voice-active-lang">Auto Detect</span>
+                        </div>
+                    </div>
+
+                    <div class="voice-stage">
+                        <article class="card voice-console">
+                            <div class="voice-controls-row" style="justify-content:flex-end;">
+                                <span class="badge badge-active" id="voice-state-badge">Idle</span>
+                            </div>
+
+                            <button type="button" class="mic-trigger" id="voice-mic-btn"
+                                aria-label="Start or stop listening">
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                    <line x1="12" x2="12" y1="19" y2="22" />
+                                </svg>
+                            </button>
+
+                            <div class="waveform" id="voice-waveform" aria-hidden="true">
+                                <span class="waveform-bar"></span>
+                                <span class="waveform-bar"></span>
+                                <span class="waveform-bar"></span>
+                                <span class="waveform-bar"></span>
+                                <span class="waveform-bar"></span>
+                                <span class="waveform-bar"></span>
+                            </div>
+
+                            <p class="welcome-subtitle" id="voice-status-text">
+                                Tap Start Listening and speak in Tamil or English.
+                            </p>
+
+                            <div class="voice-action-row">
+                                <button type="button" class="btn btn-primary" id="voice-start-en-btn">Speak
+                                    English</button>
+                                <button type="button" class="btn btn-secondary" id="voice-start-ta-btn">Speak
+                                    Tamil</button>
+                                <button type="button" class="btn btn-ghost" id="voice-stop-btn" disabled>Stop</button>
+                                <button type="button" class="btn btn-secondary hidden"
+                                    id="voice-retry-btn">Retry</button>
+                            </div>
+
+                            <div id="voice-error-banner" class="voice-alert hidden" role="alert">
+                                <span id="voice-error-message"></span>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="section-header">
+                                <h2 class="section-title">Live Transcript &amp; Manual Entry</h2>
+                                <div style="display:flex;gap:var(--space-2);">
+                                    <button type="button" class="btn btn-ghost btn-sm"
+                                        id="voice-clear-btn">Clear</button>
+                                </div>
+                            </div>
+
+                            <div class="interim-preview" aria-live="polite">
+                                <span class="field-label" style="margin-bottom:4px;">Interim Recognition</span>
+                                <p id="voice-interim-text" class="transcript-placeholder">Live interim words will appear
+                                    here while speaking...</p>
+                            </div>
+
+                            <div style="margin-top:var(--space-4);">
+                                <label for="voice-transcript-input" class="field-label">Final / Editable
+                                    Transcript</label>
+                                <textarea id="voice-transcript-input" class="transcript-editor" rows="3"
+                                    placeholder="Recognized speech appears here. You can also type or edit manually (e.g., Kumar oda bike repair-ku vandhirukku, 500 advance, nalaikku pickup)."></textarea>
+                            </div>
+
+                            <div class="confirm-actions" style="margin-top:var(--space-3);">
+                                <button type="button" class="btn btn-primary" id="voice-analyze-btn">Understand
+                                    Command</button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Intent, Confirmation & Query Results Panel -->
+                    <article class="card" id="voice-action-panel">
+                        <div class="section-header">
+                            <h2 class="section-title">Command Understanding &amp; Confirmation</h2>
+                            <span class="badge badge-sample" id="voice-intent-badge">Ready</span>
+                        </div>
+
+                        <div id="voice-spoken-box" class="spoken-banner hidden" aria-live="polite">
+                            <span id="voice-spoken-text"></span>
+                            <button type="button" class="btn btn-secondary btn-sm hidden" id="voice-stop-speak-btn">Stop
+                                Voice</button>
+                        </div>
+
+                        <div id="voice-idle-guide">
+                            <p class="welcome-subtitle">
+                                Speak or type a command, then tap <strong>Understand Command</strong>. Example
+                                utterances:
+                                &ldquo;Kumar oda bike repair-ku vandhirukku, 500 advance, nalaikku pickup.&rdquo; &bull;
+                                &ldquo;Kumar oda bike status enna?&rdquo; &bull;
+                                &ldquo;Yaaru balance kudukkanum?&rdquo; &bull;
+                                &ldquo;Innaikku enna work pending?&rdquo;
+                            </p>
+                        </div>
+
+                        <div id="voice-api-loading" class="hidden">
+                            <p class="welcome-subtitle">Communicating with MOTRIX backend...</p>
+                        </div>
+
+                        <!-- CREATE_JOB Confirmation Card -->
+                        <form id="voice-confirm-form" class="hidden" novalidate>
+                            <div class="confirm-form-grid">
+                                <div>
+                                    <label for="vc-customer" class="field-label">Customer Name *</label>
+                                    <input id="vc-customer" class="input-field" type="text" required>
+                                </div>
+                                <div>
+                                    <label for="vc-vehicle" class="field-label">Vehicle Details (optional)</label>
+                                    <input id="vc-vehicle" class="input-field" type="text"
+                                        placeholder="e.g. Honda Activa">
+                                </div>
+                                <div>
+                                    <label for="vc-repair" class="field-label">Repair Description *</label>
+                                    <input id="vc-repair" class="input-field" type="text" required>
+                                </div>
+                                <div>
+                                    <label for="vc-advance" class="field-label">Advance Amount (&#8377;)</label>
+                                    <input id="vc-advance" class="input-field" type="number" min="0" step="0.01">
+                                </div>
+                                <div>
+                                    <label for="vc-total" class="field-label">Total Amount (&#8377;, optional)</label>
+                                    <input id="vc-total" class="input-field" type="number" min="0" step="0.01"
+                                        placeholder="Leave blank if unknown">
+                                </div>
+                                <div>
+                                    <label for="vc-pickup" class="field-label">Pickup Date (YYYY-MM-DD)</label>
+                                    <input id="vc-pickup" class="input-field" type="date">
+                                </div>
+                            </div>
+                            <div class="confirm-actions">
+                                <button type="submit" class="btn btn-primary" id="vc-save-btn">Confirm and Save</button>
+                                <button type="button" class="btn btn-secondary" id="vc-edit-btn">Edit Details</button>
+                                <button type="button" class="btn btn-ghost" id="voice-cancel-btn">Cancel</button>
+                            </div>
+                        </form>
+
+                        <!-- UPDATE_JOB_STATUS Confirmation Card -->
+                        <div id="voice-status-confirm-card" class="hidden">
+                            <p class="welcome-subtitle" id="vsc-job-label"
+                                style="margin-bottom:var(--space-3);font-weight:600;color:var(--text-primary);"></p>
+                            <div class="confirm-form-grid">
+                                <div>
+                                    <span class="field-label">Current Status</span>
+                                    <div class="input-field" style="display:flex;align-items:center;"
+                                        id="vsc-current-status">Pending</div>
+                                </div>
+                                <div>
+                                    <label for="vsc-proposed-select" class="field-label">Proposed Status</label>
+                                    <select id="vsc-proposed-select" class="select-field">
+                                        <option value="PENDING">Pending</option>
+                                        <option value="IN_PROGRESS">In Progress</option>
+                                        <option value="COMPLETED">Completed</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="confirm-actions">
+                                <button type="button" class="btn btn-primary" id="vsc-confirm-btn">Confirm Status
+                                    Update</button>
+                                <button type="button" class="btn btn-ghost" id="vsc-cancel-btn">Cancel</button>
+                            </div>
+                        </div>
+
+                        <!-- Query Results / Saved Job Display -->
+                        <div id="voice-query-results" class="hidden"></div>
+                    </article>
+                </section>
+
+                <!-- SCREEN 3: JOB HISTORY -->
+                <section id="screen-jobs" class="screen hidden" aria-labelledby="jobs-heading">
+                    <div class="card">
+                        <div class="section-header">
+                            <div>
+                                <h1 class="welcome-title" id="jobs-heading" style="font-size:1.35rem;">Job History</h1>
+                                <p class="welcome-subtitle">Search and filter sample repair records</p>
+                            </div>
+                            <span class="badge badge-sample">Sample Records</span>
+                        </div>
+
+                        <div class="toolbar">
+                            <div class="search-box">
+                                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <path d="m21 21-4.3-4.3" />
+                                </svg>
+                                <label for="jobs-search-input" class="sr-only">Search jobs by customer or repair</label>
+                                <input id="jobs-search-input" class="input-field" type="search"
+                                    placeholder="Search customer or repair...">
+                            </div>
+
+                            <div class="filter-pills" role="group" aria-label="Filter jobs by status">
+                                <button type="button" class="filter-pill is-active" data-job-filter="all">All</button>
+                                <button type="button" class="filter-pill" data-job-filter="PENDING">Pending</button>
+                                <button type="button" class="filter-pill" data-job-filter="IN_PROGRESS">In
+                                    Progress</button>
+                                <button type="button" class="filter-pill" data-job-filter="COMPLETED">Completed</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="list-stack" id="jobs-list-container"></div>
+                </section>
+
+                <!-- SCREEN 4: PAYMENT OVERVIEW -->
+                <section id="screen-payments" class="screen hidden" aria-labelledby="payments-heading">
+                    <div class="card">
+                        <div class="section-header" style="margin-bottom:0;">
+                            <div>
+                                <h1 class="welcome-title" id="payments-heading" style="font-size:1.35rem;">Payment
+                                    Overview</h1>
+                                <p class="welcome-subtitle">Lightweight pending balance and advance summary</p>
+                            </div>
+                            <span class="badge badge-sample">Sample Balances</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-summary-grid">
+                        <article class="card kpi-card">
+                            <span class="kpi-label">Total Pending</span>
+                            <strong class="kpi-value" id="pay-total-pending">&#8377;0</strong>
+                            <span class="kpi-note">Across open sample jobs</span>
+                        </article>
+                        <article class="card kpi-card">
+                            <span class="kpi-label">Advances Received</span>
+                            <strong class="kpi-value" id="pay-total-advance">&#8377;0</strong>
+                            <span class="kpi-note">Logged at drop-off</span>
+                        </article>
+                        <article class="card kpi-card">
+                            <span class="kpi-label">Settled Jobs</span>
+                            <strong class="kpi-value" id="pay-settled-count">0</strong>
+                            <span class="kpi-note">No balance due</span>
+                        </article>
+                    </div>
+
+                    <article class="card">
+                        <div class="section-header">
+                            <h2 class="section-title">Customer-Wise Payment Status</h2>
+                        </div>
+                        <div class="list-stack" id="payments-list-container"></div>
+                    </article>
+                </section>
+
+                <!-- SCREEN 5: SETTINGS -->
+                <section id="screen-settings" class="screen hidden" aria-labelledby="settings-heading">
+                    <div class="card">
+                        <div class="section-header" style="margin-bottom:0;">
+                            <div>
+                                <h1 class="welcome-title" id="settings-heading" style="font-size:1.35rem;">Settings</h1>
+                                <p class="welcome-subtitle">Appearance, shop profile, and voice preferences</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <article class="card">
+                        <div class="section-header">
+                            <h2 class="section-title">Appearance Theme</h2>
+                        </div>
+                        <p class="welcome-subtitle" style="margin-bottom:var(--space-3);">
+                            Choose System, Light, or Dark mode across Desktop and Mobile views.
+                        </p>
+                        <div class="theme-selector" role="group" aria-label="Settings theme preference">
+                            <button type="button" class="theme-btn" data-theme-pref="system" aria-pressed="false">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="20" height="14" x="2" y="3" rx="2" />
+                                    <line x1="8" x2="16" y1="21" y2="21" />
+                                    <line x1="12" x2="12" y1="17" y2="21" />
+                                </svg>
+                                <span>System</span>
+                            </button>
+                            <button type="button" class="theme-btn" data-theme-pref="light" aria-pressed="false">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="4" />
+                                    <path d="M12 2v2" />
+                                    <path d="M12 20v2" />
+                                    <path d="m4.93 4.93 1.41 1.41" />
+                                    <path d="m17.66 17.66 1.41 1.41" />
+                                    <path d="M2 12h2" />
+                                    <path d="M20 12h2" />
+                                    <path d="m6.34 17.66-1.41 1.41" />
+                                    <path d="m19.07 4.93-1.41 1.41" />
+                                </svg>
+                                <span>Light</span>
+                            </button>
+                            <button type="button" class="theme-btn" data-theme-pref="dark" aria-pressed="false">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                                </svg>
+                                <span>Dark</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="section-header">
+                            <h2 class="section-title">Shop Profile</h2>
+                            <span class="badge badge-ready" id="settings-profile-saved">Saved Locally</span>
+                        </div>
+                        <form id="settings-profile-form" novalidate>
+                            <div class="confirm-form-grid">
+                                <div>
+                                    <label for="settings-shop-name" class="field-label">Shop Name</label>
+                                    <input id="settings-shop-name" class="input-field" type="text" maxlength="60"
+                                        placeholder="e.g. Sri Murugan Bike Care" required>
+                                </div>
+                                <div>
+                                    <label for="settings-owner-name" class="field-label">Mechanic / Owner Name</label>
+                                    <input id="settings-owner-name" class="input-field" type="text" maxlength="40"
+                                        placeholder="e.g. Murugan">
+                                </div>
+                            </div>
+                            <div class="confirm-actions">
+                                <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+                            </div>
+                        </form>
+                    </article>
+
+                    <article class="card">
+                        <div class="section-header">
+                            <h2 class="section-title">Voice &amp; App Preferences</h2>
+                        </div>
+                        <div class="list-stack">
+                            <label class="job-row" style="cursor:pointer;">
+                                <div class="job-row-main">
+                                    <div class="job-customer">Spoken Voice Responses</div>
+                                    <div class="job-desc">Read confirmations and status answers aloud</div>
+                                </div>
+                                <input type="checkbox" id="settings-tts-toggle" checked
+                                    style="width:20px;height:20px;accent-color:var(--accent);">
+                            </label>
+                            <label class="job-row" style="cursor:pointer;">
+                                <div class="job-row-main">
+                                    <div class="job-customer">Auto-Understand After Speaking</div>
+                                    <div class="job-desc">Automatically process your command when speech stops</div>
+                                </div>
+                                <input type="checkbox" id="settings-auto-analyze-toggle" checked
+                                    style="width:20px;height:20px;accent-color:var(--accent);">
+                            </label>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="section-header">
+                            <h2 class="section-title">Backend &amp; Reset</h2>
+                        </div>
+                        <div class="detail-list" style="margin-bottom:var(--space-3);">
+                            <div>
+                                <div class="detail-item-label">Backend Status</div>
+                                <div class="detail-item-value" id="settings-backend-status">Checking...</div>
+                            </div>
+                            <div>
+                                <div class="detail-item-label">Speech Mode</div>
+                                <div class="detail-item-value">Speak English / Speak Tamil</div>
+                            </div>
+                        </div>
+                        <div class="confirm-actions">
+                            <button type="button" class="btn btn-secondary btn-sm" id="settings-check-backend-btn">Test
+                                Backend Connection</button>
+                            <button type="button" class="btn btn-ghost btn-sm" id="settings-reset-btn">Reset
+                                Preferences</button>
+                        </div>
+                    </article>
+                </section>
+            </main>
+        </div>
+
+        <!-- 5-Position Fixed Mobile Bottom Navigation -->
+        <nav class="mobile-nav" aria-label="Mobile Navigation">
+            <button type="button" class="mobile-nav-item is-active" data-nav="dashboard" aria-current="page">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="9" rx="1" />
+                    <rect x="14" y="3" width="7" height="5" rx="1" />
+                    <rect x="14" y="12" width="7" height="9" rx="1" />
+                    <rect x="3" y="16" width="7" height="5" rx="1" />
+                </svg>
+                <span>Home</span>
+            </button>
+            <button type="button" class="mobile-nav-item" data-nav="jobs">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                        d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z" />
+                </svg>
+                <span>Jobs</span>
+            </button>
+            <button type="button" class="mobile-nav-voice" data-nav="voice" aria-label="Voice Assistant">
+                <span class="mobile-nav-voice-circle" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                        <line x1="12" x2="12" y1="19" y2="22" />
+                    </svg>
+                </span>
+                <span>Voice</span>
+            </button>
+            <button type="button" class="mobile-nav-item" data-nav="payments">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 3h12" />
+                    <path d="M6 8h12" />
+                    <path d="m6 13 8.5 8" />
+                    <path d="M6 13h3" />
+                    <path d="M9 13c6.667 0 6.667-10 0-10" />
+                </svg>
+                <span>Payments</span>
+            </button>
+            <button type="button" class="mobile-nav-item" data-nav="settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                        d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span>Settings</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Job Detail Modal -->
+    <div id="job-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="job-modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="modal-title" id="job-modal-title">Job Details</h2>
+                <button type="button" class="btn btn-ghost btn-sm" id="job-modal-close" aria-label="Close job details">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="job-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast Region -->
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/nlu.js"></script>
+    <script src="js/speech-output.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/voice-ui.js"></script>
+    <script src="js/jobs.js"></script>
+    <script src="js/payments.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
