@@ -1,0 +1,129 @@
+/* ==========================================================================
+   BolBahi Design System Tokens
+   ========================================================================== */
+
+:root {
+    /* Typography */
+    --font-sans: "Inter", "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --text-xs: 0.75rem;      /* 12px */
+    --text-sm: 0.875rem;     /* 14px */
+    --text-base: 1rem;       /* 16px */
+    --text-lg: 1.125rem;     /* 18px */
+    --text-xl: 1.25rem;      /* 20px */
+    --text-2xl: 1.5rem;      /* 24px */
+    --text-3xl: 1.875rem;    /* 30px */
+
+    --leading-tight: 1.25;
+    --leading-normal: 1.5;
+
+    /* Spacing Scale */
+    --space-1: 0.25rem;   /* 4px */
+    --space-2: 0.5rem;    /* 8px */
+    --space-3: 0.75rem;   /* 12px */
+    --space-4: 1rem;      /* 16px */
+    --space-5: 1.25rem;   /* 20px */
+    --space-6: 1.5rem;    /* 24px */
+    --space-8: 2rem;      /* 32px */
+    --space-10: 2.5rem;   /* 40px */
+    --space-12: 3rem;     /* 48px */
+
+    /* Border Radii */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+    --radius-full: 9999px;
+
+    /* Layout Dimensions */
+    --sidebar-width: 248px;
+    --header-height: 64px;
+    --mobile-nav-height: 68px;
+
+    /* Motion */
+    --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    --transition-base: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    /* Z-Index */
+    --z-nav: 20;
+    --z-header: 30;
+    --z-modal: 50;
+    --z-toast: 60;
+}
+
+/* Dark Theme (Primary Brand Direction: Dark Charcoal + Electric Lime) */
+:root[data-theme="dark"] {
+    --bg-canvas: #0f1114;
+    --bg-surface: #171a1f;
+    --bg-elevated: #1e2229;
+    --bg-hover: #252a33;
+
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+
+    --border-subtle: #262b34;
+    --border-strong: #363d49;
+
+    --accent: #c2f738;
+    --accent-hover: #d2fa63;
+    --accent-ink: #0f1114;
+    --accent-text: #c2f738;
+    --accent-soft: rgba(194, 247, 56, 0.12);
+    --accent-border: rgba(194, 247, 56, 0.32);
+
+    --status-active-bg: rgba(59, 130, 246, 0.14);
+    --status-active-text: #93c5fd;
+    --status-ready-bg: rgba(194, 247, 56, 0.14);
+    --status-ready-text: #c2f738;
+    --status-done-bg: rgba(34, 197, 94, 0.14);
+    --status-done-text: #86efac;
+    --status-warn-bg: rgba(245, 158, 11, 0.14);
+    --status-warn-text: #fcd34d;
+    --status-error-bg: rgba(239, 68, 68, 0.14);
+    --status-error-text: #fca5a5;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.42);
+    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+    --focus-ring: 0 0 0 3px rgba(194, 247, 56, 0.42);
+}
+
+/* Light Theme */
+:root[data-theme="light"] {
+    --bg-canvas: #f5f6f8;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f0f2f5;
+    --bg-hover: #e8ecf1;
+
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+
+    --border-subtle: #e4e7ec;
+    --border-strong: #cfd5df;
+
+    --accent: #a3e635;
+    --accent-hover: #84cc16;
+    --accent-ink: #0f1114;
+    --accent-text: #3f6212;
+    --accent-soft: #ecfccb;
+    --accent-border: #bef264;
+
+    --status-active-bg: #dbeafe;
+    --status-active-text: #1e40af;
+    --status-ready-bg: #ecfccb;
+    --status-ready-text: #3f6212;
+    --status-done-bg: #dcfce7;
+    --status-done-text: #166534;
+    --status-warn-bg: #fef3c7;
+    --status-warn-text: #92400e;
+    --status-error-bg: #fee2e2;
+    --status-error-text: #991b1b;
+
+    --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+    --shadow-md: 0 6px 18px rgba(16, 24, 40, 0.08);
+    --shadow-lg: 0 14px 32px rgba(16, 24, 40, 0.12);
+    --focus-ring: 0 0 0 3px rgba(101, 163, 13, 0.35);
+}
