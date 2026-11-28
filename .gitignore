@@ -21,6 +21,8 @@ backend/target/
 .env
 .env.*
 *.env
+# Allow the example template (no real secrets)
+!.env.example
 *.key
 *.pem
 *.p12
