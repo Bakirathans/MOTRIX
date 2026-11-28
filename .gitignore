@@ -1,0 +1,46 @@
+# Maven
+target/
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE & Editors
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+
+# Environment, Secrets & Credentials
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.p12
+*.jks
+credentials*.json
+secrets*
+
+# SQLite Local Database Files (keep data/.gitkeep tracked)
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.sqlite
+*.db
+*.sqlite
+
+# Logs & Temporary Files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
