@@ -30,4 +30,13 @@ class MotrixApplicationTests {
                 .andExpect(jsonPath("$.status").value("UP"))
                 .andExpect(jsonPath("$.application").value("MOTRIX"));
     }
+
+    @Test
+    void rootEndpointReturnsApplicationInfo() throws Exception {
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.application").value("MOTRIX"))
+                .andExpect(jsonPath("$.status").value("UP"))
+                .andExpect(jsonPath("$.healthEndpoint").value("/api/health"));
+    }
 }
