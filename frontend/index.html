@@ -409,7 +409,7 @@
                                 <label for="voice-transcript-input" class="field-label">Final / Editable
                                     Transcript</label>
                                 <textarea id="voice-transcript-input" class="transcript-editor" rows="3"
-                                    placeholder="Recognized speech appears here. You can also type or edit manually (e.g., Kumar Bike has been punctured he came to shop he paid 500 advance 2000 total amount.)."></textarea>
+                                    placeholder="Recognized speech appears here. You can also type or edit manually (English or தமிழ்)..."></textarea>
                             </div>
 
                             <div class="confirm-actions" style="margin-top:var(--space-3);">
@@ -433,13 +433,22 @@
                         </div>
 
                         <div id="voice-idle-guide">
-                            <p class="welcome-subtitle">
-                                Speak or type a command, then tap <strong>Understand Command</strong>. Example utterances:
+                            <p class="welcome-subtitle" style="margin-bottom:var(--space-2);">
+                                Speak or type a command, then tap <strong>Understand Command</strong>.
+                            </p>
+                            <div style="font-size:var(--text-sm); line-height:1.6; color:var(--color-text-muted);">
+                                <strong style="color:var(--color-text-main);">English Commands:</strong>
                                 <br>&bull; &ldquo;Kumar Bike has been punctured he came to shop he paid 500 advance 2000 total amount.&rdquo;
                                 <br>&bull; &ldquo;Kumar status?&rdquo;
                                 <br>&bull; &ldquo;Kumar Bike delivered / Completed.&rdquo;
                                 <br>&bull; &ldquo;What is the work today ?&rdquo;
-                            </p>
+                                <br><br>
+                                <strong style="color:var(--color-text-main);">தமிழ் கட்டளைகள் (Tamil Commands):</strong>
+                                <br>&bull; &ldquo;குமார் பைக் பஞ்சர் சர்வீஸ் வந்திருக்கு 500 அட்வான்ஸ் 2000 டோட்டல் அமௌன்ட்&rdquo;
+                                <br>&bull; &ldquo;குமார் பைக் ஸ்டேட்டஸ் என்ன?&rdquo;
+                                <br>&bull; &ldquo;குமார் பைக் டெலிவரி ஆயிடுச்சு&rdquo;
+                                <br>&bull; &ldquo;இன்னைக்கு என்ன வேலை பெண்டிங்?&rdquo;
+                            </div>
                         </div>
 
                         <div id="voice-api-loading" class="hidden">
